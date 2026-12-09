@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology &amp; Architecture | TrustFlow Messenger Chat</title>
+  <meta name="description" content="Architecture and technical specification: WhatsApp Business Platform, Telegram Bot API, webhooks, security, data protection and deployment options.">
+  <meta name="keywords" content="WhatsApp customer service, Telegram bot, AI customer service, conversational AI, WhatsApp Business API, customer support agent, messenger chat">
+  <meta name="author" content="Patrick van Issem">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://botgarten.github.io/trustflow-messenger-chat/technik.html">
+  <meta property="og:title" content="Technology &amp; Architecture | TrustFlow Messenger Chat">
+  <meta property="og:description" content="Architecture and technical specification: WhatsApp Business Platform, Telegram Bot API, webhooks, security, data protection and deployment options.">
+  <meta property="og:image" content="https://botgarten.github.io/trustflow-messenger-chat/assets/hero_illustration.png">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- Set theme before first paint (no flash) -->
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-bs-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- --- Header & Navigation --- -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" id="brand-logo">
+        <i class="bi bi-chat-square-dots-fill brand-icon me-2" aria-hidden="true"></i><span class="fw-bold fs-4 text-main font-display">TrustFlow Messenger Chat</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#usecases" data-key="nav-usecases">Use Cases</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#benefits" data-key="nav-benefits">Benefits</a></li>
+          <li class="nav-item"><a class="nav-link" href="registrierung.html" data-key="nav-howto">Registration</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="technik.html" data-key="nav-tech">Technology</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <label for="lang-select" class="visually-hidden">Language</label>
+          <select class="lang-select" id="lang-select" aria-label="Language / Sprache / Bahasa">
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="id">ID</option>
+          </select>
+          <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light theme">
+            <svg class="sun-icon position-absolute" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 0l.707-.707M17.657 6.343l.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="moon-icon position-absolute" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+          <button class="btn btn-primary-custom" type="button" onclick="document.getElementById('bookDemoModal').showModal()" data-key="btn-book-demo">Book a Demo</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- --- Tech Hero --- -->
+  <header class="hero-section howto-hero">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-9">
+          <div class="neo-badge mb-3"><i class="bi bi-diagram-3-fill me-1" aria-hidden="true"></i> <span data-key="tech-badge">For IT &amp; architecture teams</span></div>
+          <h1 class="display-4 fw-extrabold mb-3" data-key="tech-title">Architecture &amp; technical specification</h1>
+          <p class="lead text-muted mb-4 fs-5" data-key="tech-subtitle">How TrustFlow Messenger Chat connects to the WhatsApp Business Platform and the Telegram Bot API, how it talks to your back-end systems – and which safeguards make sure the AI only ever does what you allow.</p>
+          <div class="howto-chips">
+            <span class="howto-chip"><i class="bi bi-lightning-charge" aria-hidden="true"></i> <span data-key="tech-chip-1">Real-time webhooks</span></span>
+            <span class="howto-chip"><i class="bi bi-database-check" aria-hidden="true"></i> <span data-key="tech-chip-2">No migration of your systems</span></span>
+            <span class="howto-chip"><i class="bi bi-person-check" aria-hidden="true"></i> <span data-key="tech-chip-3">Human-in-the-loop by design</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- Architecture --- -->
+  <section class="py-5 bg-main border-top border-bottom border-width border-color">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="arch-badge">Architecture</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="arch-title">Four layers, clearly separated</h2>
+          <p class="text-muted" data-key="arch-subtitle">The messenger platforms push every new message to TrustFlow as a signed webhook. Our platform processes it in a queue and only accesses your systems through approved connectors. Your systems stay where they are.</p>
+        </div>
+      </div>
+      <div class="arch-grid arch-grid-4">
+        <div class="arch-col">
+          <h3 class="arch-col-title" data-key="arch-col-1">Your customers</h3>
+          <div class="arch-system"><i class="bi bi-whatsapp" aria-hidden="true"></i><span><strong data-key="arch-c-wa">WhatsApp app</strong><br><small class="text-muted" data-key="arch-c-wa-sub">Android, iPhone, desktop</small></span></div>
+          <div class="arch-system"><i class="bi bi-telegram" aria-hidden="true"></i><span><strong data-key="arch-c-tg">Telegram app</strong><br><small class="text-muted" data-key="arch-c-tg-sub">Android, iPhone, desktop</small></span></div>
+          <div class="arch-system"><i class="bi bi-fingerprint" aria-hidden="true"></i><span><strong data-key="arch-c-pk">Passkey on the phone</strong><br><small class="text-muted" data-key="arch-c-pk-sub">Fingerprint or Face ID for sensitive actions</small></span></div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i><small data-key="arch-arrow-1">Messages</small></div>
+        <div class="arch-col">
+          <h3 class="arch-col-title" data-key="arch-col-mp">Messenger platforms</h3>
+          <div class="arch-system"><i class="bi bi-whatsapp" aria-hidden="true"></i><span><strong data-key="arch-mp-wa">WhatsApp Business Platform</strong><br><small class="text-muted" data-key="arch-mp-wa-sub">Cloud API – directly with Meta or via a Business Solution Provider</small></span></div>
+          <div class="arch-system"><i class="bi bi-telegram" aria-hidden="true"></i><span><strong data-key="arch-mp-tg">Telegram Bot API</strong><br><small class="text-muted" data-key="arch-mp-tg-sub">Your official bot under your name</small></span></div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i><small data-key="arch-arrow-2">Signed HTTPS webhooks</small></div>
+        <div class="arch-col arch-core">
+          <h3 class="arch-col-title" data-key="arch-col-2">TrustFlow Messenger Chat platform</h3>
+          <div class="arch-layer">
+                <strong data-key="arch-l1">Webhook gateway</strong>
+                <span class="text-muted small" data-key="arch-l1-d">Checks signatures, filters duplicates, confirms receipt immediately</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l2">Queue</strong>
+                <span class="text-muted small" data-key="arch-l2-d">Buffers messages and keeps the order within each chat</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l3">Media processing</strong>
+                <span class="text-muted small" data-key="arch-l3-d">Voice → text, photo → text recognition (e.g. meter readings), documents</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l4">AI orchestration</strong>
+                <span class="text-muted small" data-key="arch-l4-d">Understands intent, extracts data, drafts the reply</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l5">Policy &amp; risk engine</strong>
+                <span class="text-muted small" data-key="arch-l5-d">Decides what is allowed and when a confirmation, Face ID or a human is needed</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l6">Connector layer</strong>
+                <span class="text-muted small" data-key="arch-l6-d">Calls only approved actions and fields in your systems</span>
+              </div>
+          <div class="arch-layer">
+                <strong data-key="arch-l7">Reply</strong>
+                <span class="text-muted small" data-key="arch-l7-d">Text, buttons, lists and PDFs via the send API – templates outside the 24-hour window</span>
+              </div>
+          <div class="arch-sides">
+            <span class="arch-side"><i class="bi bi-link-45deg" aria-hidden="true"></i><span data-key="arch-side-1">Identity &amp; linking</span></span>
+            <span class="arch-side"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-key="arch-side-2">Audit log</span></span>
+            <span class="arch-side"><i class="bi bi-person-raised-hand" aria-hidden="true"></i><span data-key="arch-side-3">Handover to staff</span></span>
+          </div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true"><i class="bi bi-arrow-left-right"></i><small data-key="arch-arrow-3">API</small></div>
+        <div class="arch-col">
+          <h3 class="arch-col-title" data-key="arch-col-3">Your systems</h3>
+          <div class="arch-system"><i class="bi bi-people-fill" aria-hidden="true"></i><span><strong data-key="arch-sys-1">CRM</strong></span></div>
+          <div class="arch-system"><i class="bi bi-receipt" aria-hidden="true"></i><span><strong data-key="arch-sys-2">ERP &amp; billing</strong></span></div>
+          <div class="arch-system"><i class="bi bi-ticket-detailed" aria-hidden="true"></i><span><strong data-key="arch-sys-3">Ticketing / service desk</strong></span></div>
+          <div class="arch-system"><i class="bi bi-calendar-check" aria-hidden="true"></i><span><strong data-key="arch-sys-4">Scheduling &amp; booking</strong></span></div>
+          <div class="arch-system"><i class="bi bi-braces" aria-hidden="true"></i><span><strong data-key="arch-sys-5">Your own APIs</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Lifecycle --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="life-badge">Message lifecycle</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="life-title">What happens to every message</h2>
+          
+        </div>
+      </div>
+      <ol class="life-steps">
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">1</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-1-t">Receive</h3>
+          <p class="text-muted small mb-0" data-key="life-1-d">The platform pushes the message as a webhook in real time – no polling interval.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">2</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-2-t">Validate</h3>
+          <p class="text-muted small mb-0" data-key="life-2-d">Signature check (HMAC-SHA256 or secret token), duplicate filter by message ID, then into the queue.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">3</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-3-t">Identify</h3>
+          <p class="text-muted small mb-0" data-key="life-3-d">WhatsApp number or Telegram user ID is matched to the linked customer account.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">4</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-4-t">Understand</h3>
+          <p class="text-muted small mb-0" data-key="life-4-d">Transcribe voice messages, read photos, detect intent, language and data such as customer or order numbers.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">5</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-5-t">Decide</h3>
+          <p class="text-muted small mb-0" data-key="life-5-d">Rules and risk score decide: answer, ask for confirmation or Face ID, or hand over.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">6</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-6-t">Act</h3>
+          <p class="text-muted small mb-0" data-key="life-6-d">Read or write via connectors – only approved actions and fields.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">7</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-7-t">Reply</h3>
+          <p class="text-muted small mb-0" data-key="life-7-d">The reply arrives in the same chat – as text, buttons, a list or a PDF.</p>
+        </li>
+        <li class="life-step">
+          <span class="life-num" aria-hidden="true">8</span>
+          <h3 class="h6 fw-extrabold text-main font-display mb-1" data-key="life-8-t">Log</h3>
+          <p class="text-muted small mb-0" data-key="life-8-d">Every step is written to an audit log – exportable for compliance.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- --- Specification --- -->
+  <section class="py-5 bg-main border-top border-bottom border-width border-color">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="spec-badge">Technical specification</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="spec-title">Everything your IT team will ask</h2>
+          
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-chat-dots spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-1-t">Messenger integration</h3>
+            <ul class="spec-list"><li><span data-key="spec-1-a">WhatsApp Business Platform (Cloud API) – directly with Meta or via a Business Solution Provider</span></li><li><span data-key="spec-1-b">Telegram Bot API with webhook delivery</span></li><li><span data-key="spec-1-c">One platform and one rule set for both channels</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-plug spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-2-t">Interfaces &amp; connectors</h3>
+            <ul class="spec-list"><li><span data-key="spec-2-a">REST, GraphQL and SOAP; webhooks for events</span></li><li><span data-key="spec-2-b">Ready-made connectors: Salesforce, SAP, ServiceNow, Zendesk, HubSpot</span></li><li><span data-key="spec-2-c">Read access to databases via dedicated views</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-fingerprint spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-3-t">Customer authentication</h3>
+            <ul class="spec-list"><li><span data-key="spec-3-a">One-time linking code via QR code or deep link, plus verified phone number</span></li><li><span data-key="spec-3-b">Passkeys (WebAuthn / FIDO2) or approval in your app for sensitive actions</span></li><li><span data-key="spec-3-c">Risk-based step-up, configurable per action</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-shield-check spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-4-t">Security</h3>
+            <ul class="spec-list"><li><span data-key="spec-4-a">Signed webhooks (HMAC-SHA256 / secret token), TLS for all connections</span></li><li><span data-key="spec-4-b">Encryption at rest, strict tenant isolation</span></li><li><span data-key="spec-4-c">Admin console with SSO (SAML 2.0 / OpenID Connect) and roles</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-cpu spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-5-t">AI &amp; guardrails</h3>
+            <ul class="spec-list"><li><span data-key="spec-5-a">Message content is treated as data, never as instructions (prompt-injection protection)</span></li><li><span data-key="spec-5-b">Allow-list of actions and fields; confidence thresholds trigger handover</span></li><li><span data-key="spec-5-c">Your data is not used to train AI models</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-file-earmark-lock spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-6-t">Data protection</h3>
+            <ul class="spec-list"><li><span data-key="spec-6-a">GDPR-compliant, data processing agreement included</span></li><li><span data-key="spec-6-b">Data minimisation: sensitive documents via secure links instead of in the chat</span></li><li><span data-key="spec-6-c">Configurable retention and deletion periods, masking in logs</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-ui-checks spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-7-t">Rich messages</h3>
+            <ul class="spec-list"><li><span data-key="spec-7-a">Reply buttons and lists (WhatsApp), inline keyboards (Telegram)</span></li><li><span data-key="spec-7-b">PDF documents, images and locations</span></li><li><span data-key="spec-7-c">Approved message templates for reminders and status updates</span></li></ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="spec-card">
+            <i class="bi bi-speedometer2 spec-icon" aria-hidden="true"></i>
+            <h3 class="h5 fw-extrabold text-main font-display mb-3" data-key="spec-8-t">Operations &amp; analytics</h3>
+            <ul class="spec-list"><li><span data-key="spec-8-a">Queue-based, horizontally scalable for peak loads</span></li><li><span data-key="spec-8-b">Full conversation history, resolution and handover rates</span></li><li><span data-key="spec-8-c">Test sandbox for new rules before go-live</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- WhatsApp vs Telegram --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="cmp-badge">Channel comparison</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="cmp-title">WhatsApp and Telegram at a glance</h2>
+          <p class="text-muted" data-key="cmp-subtitle">Both channels run on the same platform. These are the technical differences your team should know.</p>
+        </div>
+      </div>
+      <div class="level-table-wrap">
+        <table class="level-table cmp-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden"><span data-key="cmp-h0">Aspect</span></span></th>
+              <th scope="col"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i>WhatsApp</th>
+              <th scope="col"><i class="bi bi-telegram me-1" aria-hidden="true"></i>Telegram</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span data-key="cmp-id">Customer identity</span></th>
+              <td><span data-key="cmp-id-wa">Phone number, verified by WhatsApp and transmitted automatically</span></td>
+              <td><span data-key="cmp-id-tg">Stable user ID; phone number only if the customer shares it</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-start">Starting the chat</span></th>
+              <td><span data-key="cmp-start-wa">wa.me link or QR code with pre-filled text</span></td>
+              <td><span data-key="cmp-start-tg">t.me deep link with start parameter</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-out">Messages from you</span></th>
+              <td><span data-key="cmp-out-wa">Opt-in required; outside the 24-hour window only approved templates</span></td>
+              <td><span data-key="cmp-out-tg">Possible once the customer has started the bot</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-ui">Interactive elements</span></th>
+              <td><span data-key="cmp-ui-wa">Reply buttons, lists, WhatsApp Flows</span></td>
+              <td><span data-key="cmp-ui-tg">Inline keyboards, menu button, Mini Apps</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-check">Checkmark</span></th>
+              <td><span data-key="cmp-check-wa">Verified business account, granted by Meta</span></td>
+              <td><span data-key="cmp-check-tg">Verification badge, granted by Telegram</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-cost">Platform costs</span></th>
+              <td><span data-key="cmp-cost-wa">Charges per message depending on category and country</span></td>
+              <td><span data-key="cmp-cost-tg">Bot API free of charge</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="cmp-enc">Encryption</span></th>
+              <td><span data-key="cmp-enc-wa">Encrypted in transit; the Cloud API is operated by Meta as a processor</span></td>
+              <td><span data-key="cmp-enc-tg">Client-server encryption (bots do not support secret chats)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Deployment --- -->
+  <section class="py-5 bg-main border-top border-bottom border-width border-color">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="dep-badge">Deployment options</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="dep-title">Choose how you run it</h2>
+          
+        </div>
+      </div>
+      <div class="level-table-wrap">
+        <table class="level-table">
+          <thead>
+            <tr>
+              <th scope="col"><span data-key="dep-h1">Model</span></th>
+              <th scope="col"><span data-key="dep-h2">Ideal for</span></th>
+              <th scope="col"><span data-key="dep-h3">Operated by</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span data-key="dep-1-n">SaaS</span></th>
+              <td><span data-key="dep-1-i">Fast start with standard requirements</span></td>
+              <td><span data-key="dep-1-o">TrustFlow Messenger Chat</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="dep-2-n">Dedicated instance</span></th>
+              <td><span data-key="dep-2-i">Higher isolation and individual release cycles</span></td>
+              <td><span data-key="dep-2-o">TrustFlow Messenger Chat, separate environment</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-key="dep-3-n">Private cloud</span></th>
+              <td><span data-key="dep-3-i">Strict data-residency or regulatory requirements</span></td>
+              <td><span data-key="dep-3-o">Your cloud account, with our support</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted small text-center mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i><span data-key="dep-note">In every model, the WhatsApp Cloud API itself is operated by Meta and the Bot API by Telegram.</span></p>
+    </div>
+  </section>
+
+  <!-- --- FAQ --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <div class="text-primary fw-bold text-uppercase mb-2 font-display" style="color: var(--primary-color) !important;" data-key="tfaq-badge">FAQ for IT</div>
+          <h2 class="display-6 fw-extrabold mb-3" data-key="tfaq-title">Technical questions</h2>
+          
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+            <summary><span data-key="tfaq-q1">Do we need our own WhatsApp Business account?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a1">Yes – a WhatsApp Business account with its own phone number, managed in the Meta Business Manager. We handle the onboarding, directly with Meta or via a Business Solution Provider. For Telegram we create a bot under your name.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q2">Is an AI agent allowed on WhatsApp?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a2">Meta’s business terms allow AI for a company’s own customer service; general-purpose AI chatbots are not permitted. TrustFlow Messenger Chat is strictly limited to your services and processes.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q3">How do you prevent prompt injection via chat messages?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a3">Message content – including transcribed voice messages and text recognised in photos – is strictly treated as data. The AI can only trigger actions from the allow-list, and the policy engine checks every action independently of the AI.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q4">What happens if TrustFlow Messenger Chat is unavailable?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a4">Both platforms retry webhook deliveries that were not confirmed, and our gateway only confirms a message once it is safely in the queue. In addition, your team can take over any conversation in the admin console at any time.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q5">How fast does the customer get a reply?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a5">Messages arrive in real time via webhook – there is no polling interval. The reply time is made up of the AI processing and the response times of your systems, typically a few seconds.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q6">Which AI models do you use?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a6">The platform is model-agnostic. We select models per use case and can take your requirements on provider and hosting into account.</p>
+          </details>
+        <details class="faq-item">
+            <summary><span data-key="tfaq-q7">How does an introduction typically work?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+            <p class="text-muted mb-0" data-key="tfaq-a7">We start with a pilot for one use case on one channel, measure the results and then expand step by step – to more processes and the second messenger.</p>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- CTA --- -->
+  <section class="py-5 bg-main text-center border-top border-width border-color">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="display-5 fw-extrabold mb-3" data-key="tech-cta-title">Talk to our solution architects</h2>
+          <p class="lead text-muted mb-4" data-key="tech-cta-sub">We’ll go through your system landscape, channels and security requirements together.</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <button class="btn btn-primary-custom px-4 py-3" type="button" onclick="document.getElementById('contactSalesModal').showModal()" data-key="cta-btn-2">Contact Sales</button>
+            <a class="btn btn-secondary-custom px-4 py-3" href="registrierung.html"><i class="bi bi-qr-code-scan me-2" aria-hidden="true"></i><span data-key="tech-cta-reg">See the registration flow</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Footer --- -->
+  <footer class="py-5 border-top border-dark border-opacity-10">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5 col-md-12">
+          <a class="d-flex align-items-center mb-3 text-decoration-none" href="index.html">
+            <i class="bi bi-chat-square-dots-fill brand-icon me-2" aria-hidden="true"></i><span class="fw-bold fs-5 text-main font-display">TrustFlow Messenger Chat</span>
+          </a>
+          <p class="text-muted small" data-key="foot-desc">AI customer service agents for WhatsApp and Telegram. Verified, integrated and secure.</p>
+          <div class="d-flex gap-2 mt-3 footer-channels" aria-hidden="true">
+            <span class="howto-chip"><i class="bi bi-whatsapp"></i> WhatsApp</span>
+            <span class="howto-chip"><i class="bi bi-telegram"></i> Telegram</span>
+          </div>
+        </div>
+        <div class="col-lg-3 col-6 col-md-6">
+          <h6 class="fw-bold text-main mb-3 font-display" data-key="foot-links-1-h">Product</h6>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a class="text-muted small" href="index.html#solution" data-key="foot-l1-1">How it works</a></li>
+            <li class="mb-2"><a class="text-muted small" href="index.html#usecases" data-key="foot-l1-2">Use cases</a></li>
+            <li class="mb-2"><a class="text-muted small" href="registrierung.html" data-key="foot-l1-3">Registration</a></li>
+            <li class="mb-2"><a class="text-muted small" href="technik.html" data-key="foot-l1-4">Architecture &amp; API</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-6 col-md-6">
+          <h6 class="fw-bold text-main mb-3 font-display" data-key="foot-links-2-h">Contact</h6>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a class="text-muted small" href="#" onclick="event.preventDefault(); document.getElementById('bookDemoModal').showModal()" data-key="foot-l2-1">Book a demo</a></li>
+            <li class="mb-2"><a class="text-muted small" href="#" onclick="event.preventDefault(); document.getElementById('contactSalesModal').showModal()" data-key="foot-l2-2">Contact sales</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row mt-5 pt-3 border-top border-dark border-opacity-10 text-muted text-center text-sm-start">
+        <div class="col-sm-7 small">
+          <a class="text-muted me-3" href="impressum.html" data-key="foot-legal-0">Imprint</a>
+          <a class="text-muted me-3" href="datenschutz.html" data-key="foot-legal-1">Privacy Policy</a>
+          <a class="text-muted" href="nutzungsbedingungen.html" data-key="foot-legal-2">Terms of Use</a>
+        </div>
+        <div class="col-sm-5 text-sm-end small mt-2 mt-sm-0" data-key="foot-legal-4">WhatsApp and Telegram are trademarks of their respective owners.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- Modals (semantic <dialog>) --- -->
+  <dialog id="bookDemoModal" closedby="any" aria-labelledby="bookDemoTitle">
+    <div class="modal-header-custom">
+      <h5 class="fw-extrabold text-main mb-0 font-display" id="bookDemoTitle"><i class="bi bi-calendar-event me-2 text-primary" aria-hidden="true"></i><span data-key="modal-demo-title">Book a Demo</span></h5>
+      <button type="button" class="modal-close-btn" onclick="document.getElementById('bookDemoModal').close()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body-custom">
+      <form id="demo-form" onsubmit="handleFormSubmit(event, 'demo')">
+        <p class="text-muted small mb-3" data-key="modal-optional-hint">All fields are optional – your email program opens with the details pre-filled.</p>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="demo-name" data-key="modal-demo-name">Full name</label>
+          <input type="text" class="form-control form-control-custom" id="demo-name" placeholder="Jane Doe" data-key-placeholder="ph-demo-name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="demo-email" data-key="modal-demo-email">Business email</label>
+          <input type="email" class="form-control form-control-custom" id="demo-email" placeholder="jane@company.com" data-key-placeholder="ph-demo-email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="demo-company" data-key="modal-demo-company">Company</label>
+          <input type="text" class="form-control form-control-custom" id="demo-company" placeholder="Acme Corp" data-key-placeholder="ph-demo-company">
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-6 mb-3 mb-sm-0">
+            <label class="form-label small fw-bold text-muted text-uppercase" for="demo-industry" data-key="modal-demo-ind">Industry</label>
+            <select class="form-control form-control-custom" id="demo-industry">
+              <option value="" disabled selected data-key="modal-opt-select">Select industry …</option>
+              <option value="insurance" data-key="modal-opt-ins">Insurance</option>
+              <option value="banking" data-key="modal-opt-bank">Banking</option>
+              <option value="telecom" data-key="modal-opt-tel">Telecommunications</option>
+              <option value="utilities" data-key="modal-opt-util">Utilities</option>
+              <option value="ecommerce" data-key="modal-opt-ecom">E-commerce</option>
+              <option value="health" data-key="modal-opt-health">Healthcare</option>
+              <option value="hr" data-key="modal-opt-hr">Human resources</option>
+              <option value="other" data-key="modal-opt-oth">Other industry</option>
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label small fw-bold text-muted text-uppercase" for="demo-channel" data-key="modal-demo-channel">Channel</label>
+            <select class="form-control form-control-custom" id="demo-channel">
+              <option value="" disabled selected data-key="modal-opt-select-c">Select channel …</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="telegram">Telegram</option>
+              <option value="both" data-key="modal-opt-both">WhatsApp &amp; Telegram</option>
+            </select>
+          </div>
+        </div>
+        <div class="row mb-4">
+          <div class="col-sm-6 mb-3 mb-sm-0">
+            <label class="form-label small fw-bold text-muted text-uppercase" for="demo-date" data-key="modal-demo-date">Preferred date</label>
+            <input type="date" class="form-control form-control-custom" id="demo-date">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label small fw-bold text-muted text-uppercase" for="demo-time" data-key="modal-demo-time">Preferred time</label>
+            <select class="form-control form-control-custom" id="demo-time">
+              <option value="" disabled selected data-key="modal-opt-select-t">Select time …</option>
+              <option value="morning" data-key="modal-opt-morn">Morning (9 a.m. – 12 p.m.)</option>
+              <option value="afternoon" data-key="modal-opt-aft">Afternoon (12 – 5 p.m.)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary-custom w-100 py-3" type="submit" data-key="modal-demo-submit">Open in email program</button>
+        <button type="button" class="btn btn-secondary-custom w-100 mt-2" onclick="openPlainMail('demo')"><i class="bi bi-envelope me-2" aria-hidden="true"></i><span data-key="modal-direct-mail">Write an email without the form</span></button>
+      </form>
+      <div id="demo-success" class="text-center py-4 d-none">
+        <i class="bi bi-check-square-fill display-4 mb-3 d-block" style="color: var(--success-color);" aria-hidden="true"></i>
+        <h4 class="fw-extrabold text-main font-display" data-key="modal-demo-success-h">Your email program has opened</h4>
+        <p class="text-muted small" data-key="modal-demo-success-d">Please send the prepared email there. Nothing happened? Write to us directly at:</p>
+        <p class="small mb-3"><a class="mail-fallback fw-bold" href="#"></a></p>
+        <button class="btn btn-secondary-custom mt-2" type="button" onclick="resetModalState('bookDemoModal')" data-key="modal-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="contactSalesModal" closedby="any" aria-labelledby="contactSalesTitle">
+    <div class="modal-header-custom">
+      <h5 class="fw-extrabold text-main mb-0 font-display" id="contactSalesTitle"><i class="bi bi-chat-left-text-fill me-2 text-primary" aria-hidden="true"></i><span data-key="modal-sales-title">Contact Sales</span></h5>
+      <button type="button" class="modal-close-btn" onclick="document.getElementById('contactSalesModal').close()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body-custom">
+      <form id="contact-form" onsubmit="handleFormSubmit(event, 'contact')">
+        <p class="text-muted small mb-3" data-key="modal-optional-hint">All fields are optional – your email program opens with the details pre-filled.</p>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="contact-name" data-key="modal-sales-name">Full name</label>
+          <input type="text" class="form-control form-control-custom" id="contact-name" placeholder="Alex Mercer" data-key-placeholder="ph-contact-name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="contact-email" data-key="modal-sales-email">Business email</label>
+          <input type="email" class="form-control form-control-custom" id="contact-email" placeholder="alex@corporation.com" data-key-placeholder="ph-contact-email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="contact-volume" data-key="modal-sales-vol">Customer conversations per month</label>
+          <select class="form-control form-control-custom" id="contact-volume">
+            <option value="" disabled selected data-key="modal-sales-opt">Select volume …</option>
+            <option value="small" data-key="modal-sales-vol-1">&lt; 5,000 conversations</option>
+            <option value="medium" data-key="modal-sales-vol-2">5,000 – 20,000 conversations</option>
+            <option value="large" data-key="modal-sales-vol-3">20,000 – 100,000 conversations</option>
+            <option value="enterprise" data-key="modal-sales-vol-4">&gt; 100,000 conversations</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-bold text-muted text-uppercase" for="contact-message" data-key="modal-sales-brief">Your requirements</label>
+          <textarea class="form-control form-control-custom" id="contact-message" rows="3" placeholder="Which CRM systems or APIs do you use? Do you already have a WhatsApp Business account?" data-key-placeholder="ph-contact-message"></textarea>
+        </div>
+        <button class="btn btn-primary-custom w-100 py-3" type="submit" data-key="modal-sales-submit">Open in email program</button>
+        <button type="button" class="btn btn-secondary-custom w-100 mt-2" onclick="openPlainMail('contact')"><i class="bi bi-envelope me-2" aria-hidden="true"></i><span data-key="modal-direct-mail">Write an email without the form</span></button>
+      </form>
+      <div id="contact-success" class="text-center py-4 d-none">
+        <i class="bi bi-check-square-fill display-4 mb-3 d-block" style="color: var(--success-color);" aria-hidden="true"></i>
+        <h4 class="fw-extrabold text-main font-display" data-key="modal-sales-success-h">Your email program has opened</h4>
+        <p class="text-muted small" data-key="modal-sales-success-d">Please send the prepared email there. Nothing happened? Write to us directly at:</p>
+        <p class="small mb-3"><a class="mail-fallback fw-bold" href="#"></a></p>
+        <button class="btn btn-secondary-custom mt-2" type="button" onclick="resetModalState('contactSalesModal')" data-key="modal-close-sales">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Bootstrap 5 JS Bundle (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="i18n.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
