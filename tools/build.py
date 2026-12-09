@@ -89,7 +89,12 @@ def head(title, description, path):
   <meta property="og:url" content="{SITE_URL}{path}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE_URL}assets/hero_illustration.png">
+  <meta property="og:site_name" content="{PRODUCT}">
+  <meta property="og:image" content="{SITE_URL}assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{PRODUCT}: AI customer service in WhatsApp and Telegram">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
